@@ -203,6 +203,6 @@ python main.py
 | `3` | Executar testes |
 | `4` | Sair |
 
-5. Durante a partida, digite a linha e a coluna da peça e do destino (valores de 1 a 8). Para abrir a pausa e salvar, digite `99` em qualquer coordenada. Na pausa, escolha `2` para salvar e encerrar a partida; qualquer outra entrada retorna ao jogo.
+5. Durante a partida, digite a linha e a coluna da peça e do destino (valores de 1 a 8). Para abrir a pausa e salvar, digite `100` em qualquer coordenada. Na pausa, escolha `2` para salvar e encerrar a partida; qualquer outra entrada retorna ao jogo.
 
 > Para ver corretamente os símbolos das peças, use um terminal com suporte a Unicode.
