@@ -46,7 +46,7 @@ Script de entrada e loop principal do jogo. Não define funções reutilizáveis
 | `def limpar_tela()` | Limpa o terminal usando `cls` no Windows ou `clear` em sistemas Unix-like | Nenhum | None (efeito colateral no console) |
 | Inicialização de estado | Chama `menu.painel()`, que retorna o tabuleiro e o turno (jogo novo ou carregado). Se o retorno for `("exit", "")`, encerra o programa; se for `("teste", "")`, executa `testes.executar_teste()` e encerra. Define também `mensagem = ""` | Escolha do usuário no menu | `matriz_tabuleiro`, `turno`, `mensagem` em memória |
 | Loop principal (`while True`) | Renderiza o tabuleiro e o turno, exibe mensagens pendentes, lê as coordenadas de origem e destino, valida posição e turno, seleciona a função de movimento conforme a primeira letra do código da peça e alterna o turno quando o movimento é válido | Entradas via `input()` (`x1`, `y1`, `x2`, `y2`, convertidos para `int`) | Atualização contínua da tela, de `matriz_tabuleiro` e de `turno` |
-| Pausa / salvamento | Se qualquer coordenada digitada for `99`, exibe a opção de voltar ao jogo ou salvar. Se a escolha for `2`, salva a partida com o nome informado e encerra o loop; qualquer outra escolha retorna ao jogo | Coordenada `99` e escolha do usuário | Nova partida acrescentada ao `saves.json` quando a opção `2` é escolhida |
+| Pausa / salvamento | Se qualquer coordenada digitada for `100`, exibe a opção de voltar ao jogo ou salvar. Se a escolha for `2`, salva a partida com o nome informado e encerra o loop; qualquer outra escolha retorna ao jogo | Coordenada `100` e escolha do usuário | Nova partida acrescentada ao `saves.json` quando a opção `2` é escolhida |
 
 #### menu.py
 
@@ -158,7 +158,7 @@ Documentação e relatório do projeto.
 
 1. `main.py` chama `menu.painel()` e o usuário escolhe: jogo novo, carregar jogo, executar testes ou sair.
 2. O loop principal desenha o tabuleiro e mostra de quem é o turno.
-3. O jogador informa a linha e a coluna da peça e do destino, usando valores de 1 a 8. O `main.py` subtrai 1 de cada valor antes de acessar a matriz. Para abrir a pausa, o jogador digita `99` em qualquer uma das quatro coordenadas.
+3. O jogador informa a linha e a coluna da peça e do destino, usando valores de 1 a 8. O `main.py` subtrai 1 de cada valor antes de acessar a matriz. Para abrir a pausa, o jogador digita `100` em qualquer uma das quatro coordenadas.
 4. As validações ocorrem em ordem: posição válida (`tabuleiro.posicao_valida`), peça pertencente ao turno (`peao.controlar_turno`) e movimento válido. A função de movimento é selecionada pelo primeiro caractere do código da peça: torre, bispo e dama em `pecas_linha`; rei e cavalo em `capturas`; peão em `peao`.
 5. Se o movimento for válido, o turno é trocado (`peao.trocar_turno`). Caso contrário, a mensagem `"Movimento inválido!"` é exibida e o mesmo jogador joga novamente.
 
